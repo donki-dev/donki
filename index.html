@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>donki — портфолио</title>
+<meta name="claude:search" content="Portfolio and order page of a young web developer who builds websites and Telegram bots. Bold black hero with a giant white name and a brief window that types client ideas, a scrolling ticker, services with starting prices, a live café project case, benefits, work steps, tech, FAQ and a request builder that prepares a Telegram message. Black and white with a tomato red accent, Russian and English. Similar to a freelancer landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a young developer talking to a café or shop owner: sure, clear, friendly
+   IDEA   an order sheet: a client's idea goes in, a working product comes out
+   PICTURE full-bleed black hero with a giant white name and a white brief window typing ideas
+   COLOUR black and white fields, tomato #ff4d2e as the one spark
+   TYPE   Dela Gothic One for name and titles, Onest for text, mono only in the brief
+   LAYOUT laptop: name across the black band, brief right; phone: name, brief, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e11);--bg2:light-dark(#f2f1ee,#17171b);--ink:light-dark(#111114,#f3f3f0);--mute:light-dark(#5c5c66,#a3a3ad);--line:light-dark(#e2e2dd,#2a2a30);--card:light-dark(#ffffff,#1c1c21);--red:#ff4d2e;--k:#0b0b0d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2{font-family:"Dela Gothic One",Onest,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,58px)}
+h3{font-size:20px;line-height:1.25;margin:0}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);color:#fff;transition:background .25s,color .25s}
+nav.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:20px "Dela Gothic One",sans-serif;text-decoration:none;margin-right:auto}
+.logo i,.name i{color:var(--red);font-style:normal}
+.links{display:flex;gap:22px}
+.links a{text-decoration:none;font-weight:500;opacity:.75}
+.links a:hover{opacity:1}
+.lang{display:flex;border:1px solid currentColor;border-radius:10px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:6px 10px;border-radius:7px;font-weight:700;font-size:13px}
+.lang button[aria-pressed=true]{background:currentColor}
+.lang button[aria-pressed=true] span{color:var(--k)}
+nav.solid .lang button[aria-pressed=true] span{color:var(--bg)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 16px Onest,sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--red)}
+.btn.small{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.white{background:#fff;color:var(--k);border-color:#fff}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.red:hover{box-shadow:5px 5px 0 var(--k)}
+.hero .btn.red:hover{box-shadow:5px 5px 0 #fff}
+.hero{position:relative;background:var(--k);color:#fff;padding-top:clamp(110px,12vw,150px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 30%,transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.name{font-size:clamp(96px,21vw,300px);line-height:.8;letter-spacing:-.04em;margin-left:-.04em}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+.lead{font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.25;max-width:21ch}
+.sub{opacity:.8;max-width:42ch;margin-top:14px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.brief{background:#fff;color:var(--k);border-radius:22px;padding:clamp(20px,2.6vw,28px);box-shadow:12px 12px 0 var(--red);transform:rotate(1.5deg)}
+.bar{display:flex;align-items:center;gap:7px;margin-bottom:18px}
+.bar span{width:12px;height:12px;border-radius:50%;background:#e4e4e0}
+.bar span:first-child{background:var(--red)}
+.bar em{margin-left:auto;font:500 12px "JetBrains Mono",monospace;font-style:normal;color:#777}
+.ask{font:500 13px "JetBrains Mono",monospace;color:var(--red)}
+.typed{font:500 clamp(19px,2.1vw,25px)/1.3 "JetBrains Mono",ui-monospace,monospace;min-height:2.6em;margin-top:6px}
+.typed::after{content:"";display:inline-block;width:.55em;height:1em;background:var(--red);vertical-align:-.12em;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.out{list-style:none;margin:18px 0 0;padding:18px 0 0;border-top:1px dashed #ccc;display:grid;gap:10px}
+.out li{display:flex;gap:12px;align-items:center;font-weight:500;opacity:.25;transition:opacity .3s}
+.out li.on{opacity:1}
+.out li b{flex:none;width:24px;height:24px;border-radius:7px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid rgba(255,255,255,.9);margin-top:clamp(48px,6vw,80px)}
+.facts div{padding:20px 4px 28px}
+.facts div+div{border-left:1px solid rgba(255,255,255,.25);padding-left:20px}
+.facts b{display:block;font:clamp(34px,4.4vw,56px)/1 "Dela Gothic One",sans-serif;white-space:nowrap}
+.facts small{opacity:.75;font-size:14px;line-height:1.35;display:block;margin-top:8px}
+.ticker{background:var(--red);color:#fff;overflow:hidden;padding:16px 0}
+.track{display:flex;width:max-content}
+.track span{font:clamp(20px,2.4vw,28px) "Dela Gothic One",sans-serif;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}
+.track span::after{content:"";width:10px;height:10px;background:#fff;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.track{animation:run 32s linear infinite}@keyframes run{to{transform:translateX(-50%)}}}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.head p{color:var(--mute);max-width:40ch;font-size:17px}
+.pnote{color:var(--mute);font-size:15px;margin-top:20px}
+.num{font:15px "Dela Gothic One",sans-serif;color:var(--red)}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.svc{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.svc:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--red)}
+.svc h3{font:400 22px/1.1 "Dela Gothic One",sans-serif}
+.svc p{color:var(--mute);font-size:15px}
+.price{margin-top:auto;padding-top:16px;display:flex;align-items:baseline;gap:6px}
+.price small{color:var(--mute);font-size:14px;font-weight:500}
+.price b{font:400 34px/1 "Dela Gothic One",sans-serif;white-space:nowrap}
+.svc ul{margin:0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:6px;font-size:14px;font-weight:500}
+.svc li::before{content:"✓  ";color:var(--red);font-weight:700}
+.alt{background:var(--bg2)}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:2px solid var(--ink);border-radius:28px;overflow:hidden;margin-top:44px;box-shadow:12px 12px 0 var(--ink)}
+.shots{position:relative;background:var(--red);min-height:460px;overflow:hidden}
+.shots img{position:absolute;bottom:-30px;width:min(44%,230px);border-radius:26px;border:7px solid var(--k);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.shots img:first-child{left:10%;transform:rotate(-6deg)}
+.shots img:last-child{right:10%;bottom:-60px;transform:rotate(5deg)}
+.pbody{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:14px}
+.pmeta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.live{display:inline-flex;align-items:center;gap:6px;color:#0a8a43}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#16b35a}
+.pbody h3{font:400 clamp(26px,3vw,36px)/1.08 "Dela Gothic One",sans-serif}
+.task{border-left:3px solid var(--red);padding-left:14px;color:var(--mute)}
+.task b{display:block;font-size:13px;color:var(--ink)}
+.feat{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.feat li{display:flex;gap:10px;font-weight:500;font-size:15px}
+.feat li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;background:var(--red);border-radius:2px}
+.pbody .btn{align-self:flex-start;margin-top:auto}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:2px solid var(--ink)}
+.w{padding:26px 22px 8px 0}
+.w+.w{padding-left:22px;border-left:1px solid var(--line)}
+.w b{display:block;font:34px/1 "Dela Gothic One",sans-serif;color:var(--red);margin-bottom:14px}
+.w p{color:var(--mute);margin-top:8px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.step{background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.step .num{font-size:40px;line-height:1;display:block;margin-bottom:16px}
+.step p{color:var(--mute);margin-top:8px;font-size:15px}
+.skrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.skrow .sub{color:var(--mute);opacity:1}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{border:2px solid var(--ink);border-radius:12px;padding:10px 16px;font-weight:700}
+.faq{display:grid;border-top:2px solid var(--ink);margin-top:44px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:28px/1 "Dela Gothic One",sans-serif;color:var(--red);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 22px;max-width:70ch}
+.order{background:var(--k);color:#fff;position:relative;overflow:hidden}
+.order::before{content:"@";position:absolute;left:-.08em;bottom:-.3em;font:clamp(260px,40vw,560px)/1 "Dela Gothic One",sans-serif;color:#18181c;pointer-events:none}
+.order .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.order h2{font-size:clamp(44px,7vw,96px);line-height:.95}
+.order .sub{margin-top:20px}
+.form{background:#fff;color:var(--k);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:18px;box-shadow:12px 12px 0 var(--red)}
+.form label,.form legend{font-weight:700;font-size:14px;display:block;margin-bottom:8px;padding:0}
+.form fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{all:unset;cursor:pointer;border:2px solid #ddd;border-radius:10px;padding:10px 14px;font-weight:500}
+.chips button[aria-pressed=true]{border-color:var(--k);background:var(--k);color:#fff}
+.form textarea,.form select{width:100%;font:16px Onest,sans-serif;border:2px solid #ddd;border-radius:12px;padding:12px 14px;background:#fff;color:var(--k)}
+.form textarea{min-height:110px;resize:vertical}
+.preview{background:#f4f4f1;border-radius:12px;padding:14px;font:500 14px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#333}
+.factions{display:flex;flex-wrap:wrap;gap:10px}
+.factions .btn{flex:1 1 200px}
+.form .btn.ghost{color:var(--k)}
+.done{font-size:14px;color:#0a8a43;font-weight:700;min-height:1.4em}
+
+.stage{position:relative}
+.peek{position:absolute;right:-2%;top:-150px;width:170px;aspect-ratio:9/19;border-radius:28px;border:7px solid #2a2a30;overflow:hidden;transform:rotate(9deg);box-shadow:0 30px 60px -20px #000}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stage .brief{position:relative;z-index:1}
+.svc.hot{background:var(--k);color:#fff;border-color:var(--k);position:relative}
+.svc.hot p{color:#b9b9c2}
+.svc.hot ul{border-color:#2c2c33}
+.svc.hot .price b{color:var(--red)}
+.svc.hot .price small{color:#b9b9c2}
+.badge{position:absolute;top:-13px;right:18px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.dark{background:var(--k);color:#fff}
+.dark .why{border-color:#fff}
+.dark .w+.w{border-color:#2c2c33}
+.dark .w p{color:#b9b9c2}
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:24px;right:24px;top:47px;border-top:2px dashed var(--mute);opacity:.5}
+.step{position:relative;background:none;border:0;padding:0 8px 0 0}
+.step .num{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;margin:20px 0 18px;box-shadow:0 0 0 8px var(--bg2)}
+.skills span{transition:background .15s,color .15s}
+.skills span:hover{background:var(--ink);color:var(--bg)}
+.faqrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.faqrow .faq{margin-top:0}
+.faqrow .side p{color:var(--mute);margin:16px 0 24px;max-width:32ch}
+@media(min-width:861px){.faqrow .side{position:sticky;top:100px}}
+.mark{font:clamp(90px,24vw,340px)/.8 "Dela Gothic One",sans-serif;letter-spacing:-.04em;color:#fff;padding:40px max(5vw,16px) 0;background:var(--k);overflow:hidden;white-space:nowrap}
+.mark i{color:var(--red);font-style:normal}
+footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;color:#a3a3ad;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){.typed::after{animation:none}.btn:hover,.svc:hover{transform:none}}
+@media(max-width:1000px){.peek{width:130px;top:-110px}.services,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.w:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:860px){.peek{display:none}.steps::before{display:none}.hgrid,.proj,.skrow,.faqrow,.order .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.brief{transform:none}.shots{min-height:340px}}
+@media(max-width:600px){.services,.steps,.why,.feat{grid-template-columns:minmax(0,1fr)}.w+.w{padding-left:0;border-left:0;border-top:1px solid var(--line)}.facts div+div{padding-left:12px}.facts b{font-size:28px}.brief,.form{box-shadow:6px 6px 0 var(--red)}.proj{box-shadow:6px 6px 0 var(--ink)}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="logo" href="#top">donki<i>.</i></a>
+  <div class="links">
+    <a href="#services" data-t="navSvc">Цены</a>
+    <a href="#work" data-t="navWork">Работы</a>
+    <a href="#faq" data-t="navFaq">Вопросы</a>
+  </div>
+  <div class="lang" role="group" aria-label="Язык">
+    <button id="lang-ru" type="button" aria-pressed="true"><span>RU</span></button>
+    <button id="lang-en" type="button" aria-pressed="false"><span>EN</span></button>
+  </div>
+  <a class="btn small" href="#order" data-t="navOrder">Заказать</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1 class="name">donki<i>.</i></h1>
+    <div class="hgrid">
+      <div>
+        <p class="lead" data-t="lead">Сайты и Telegram-боты, которые приводят клиентов и принимают заказы.</p>
+        <p class="sub" data-t="sub">Делаю всё сам: дизайн, код и запуск. Ты получаешь готовый сайт, который удобно открывать с телефона.</p>
+        <div class="cta">
+          <a class="btn red" href="#order" data-t="ctaOrder">Обсудить проект</a>
+          <a class="btn" href="#work" data-t="ctaWork">Смотреть работу</a>
+        </div>
+      </div>
+      <div class="stage">
+      <div class="peek" aria-hidden="true"><img src="img/dish.jpg" alt=""></div>
+      <div class="brief" aria-label="Пример задачи">
+        <div class="bar"><span></span><span></span><span></span><em data-t="brief">новый заказ</em></div>
+        <div class="ask" data-t="ask">› идея клиента</div>
+        <div class="typed" id="typed"></div>
+        <ul class="out" id="out"></ul>
+      </div>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>9</b><small data-t="s1">дней на меню-приложение для кафе</small></div>
+      <div><b>11</b><small data-t="s2">языков, на которых работает сайт клиента</small></div>
+      <div><b>24/7</b><small data-t="s3">сайт принимает заказы без перерыва</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="svcH">Услуги и цены</h2>
+      <p data-t="svcP">Выбери, что нужно бизнесу. Если не знаешь, напиши идею, и я подскажу.</p>
+    </div>
+    <div class="services" id="svcGrid"></div>
+    <p class="pnote" data-t="pnote">Цены стартовые. Точную стоимость называю до начала работы, после того как узнаю задачу.</p>
+  </div>
+</section>
+
+<section class="band alt" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="workH">Работа для настоящего клиента</h2>
+      <p data-t="workP">Кафе пользуется этим сайтом каждый день. Открой и попробуй сам.</p>
+    </div>
+    <article class="proj">
+      <div class="shots">
+        <img src="img/welcome.jpg" alt="Экран выбора языка в меню STORIES">
+        <img src="img/dish.jpg" alt="Карточка блюда в меню STORIES">
+      </div>
+      <div class="pbody">
+        <div class="pmeta"><span class="live" data-t="live">Работает</span><span data-t="p1date">декабрь 2026</span></div>
+        <h3 data-t="p1h">Меню-приложение для кафе STORIES</h3>
+        <p class="task"><b data-t="taskK">Задача</b><span data-t="taskV">Сделать меню, которое гости из разных стран легко поймут, а официанты быстро получат заказ.</span></p>
+        <p class="task"><b data-t="resK">Решение</b><span data-t="resV">Гость сканирует QR на столе, читает меню на своём языке и отправляет заказ. Официанты сразу получают его в Telegram.</span></p>
+        <ul class="feat" id="feat"></ul>
+        <a class="btn dark" href="https://storiescafe.uz/ru" target="_blank" rel="noopener" data-t="p1btn">Открыть сайт ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2 data-t="whyH">Почему со мной удобно</h2>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2 data-t="howH">Как мы будем работать</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap skrow">
+    <div>
+      <h2 data-t="skH">Технологии</h2>
+      <p class="sub" data-t="skP">Пишу на современных инструментах, поэтому сайт быстрый, надёжный и его легко дорабатывать.</p>
+    </div>
+    <div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Telegram Bot API</span><span>Git</span><span>GitHub</span><span>English</span></div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap faqrow">
+    <div class="side">
+      <h2 data-t="faqH">Частые вопросы</h2>
+      <p data-t="faqP">Не нашёл ответ? Напиши, отвечу лично.</p>
+      <a class="btn dark" href="#order" data-t="faqBtn">Задать вопрос</a>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="band order" id="order">
+  <div class="wrap">
+    <div>
+      <h2 data-t="oH">Есть идея?<br>Напиши.</h2>
+      <p class="sub" data-t="oP">Заполни пару полей, скопируй заявку и отправь мне в Telegram. Отвечу, как это собрать и сколько займёт.</p>
+      <div class="cta"><a class="btn white" href="https://t.me/donki_dev" target="_blank" rel="noopener">@donki_dev ↗</a></div>
+    </div>
+    <form class="form" id="form">
+      <fieldset>
+        <legend data-t="fType">Что нужно?</legend>
+        <div class="chips" id="types"></div>
+      </fieldset>
+      <div>
+        <label for="about" data-t="fAbout">Расскажи про бизнес и идею</label>
+        <textarea id="about"></textarea>
+      </div>
+      <div>
+        <label for="when" data-t="fWhen">Когда нужно?</label>
+        <select id="when"></select>
+      </div>
+      <div>
+        <label for="preview" data-t="fPrev">Твоя заявка</label>
+        <div class="preview" id="preview"></div>
+      </div>
+      <div class="factions">
+        <button class="btn red" type="submit" data-t="fCopy">Скопировать заявку</button>
+        <a class="btn ghost" href="https://t.me/donki_dev" target="_blank" rel="noopener" data-t="fOpen">Открыть Telegram ↗</a>
+      </div>
+      <p class="done" id="done" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<div class="mark" aria-hidden="true">donki<i>.</i></div>
+<footer>
+  <span>© 2026 donki</span>
+  <span>Telegram: t.me/donki_dev</span>
+</footer>
+
+<script>
+{
+const T={en:{navSvc:"Prices",navWork:"Work",navFaq:"FAQ",navOrder:"Order",lead:"Websites and Telegram bots that bring in customers and take orders.",sub:"I do it all myself: design, code and launch. You get a finished site that's easy to use on a phone.",ctaOrder:"Discuss a project",ctaWork:"See my work",brief:"new order",ask:"› client's idea",s1:"days to build a café menu app",s2:"languages the client's site works in",s3:"the site takes orders non-stop",svcH:"Services and prices",pnote:"Starting prices. I give you the exact cost before I start, once I know the task.",svcP:"Pick what your business needs. Not sure? Send me the idea and I'll suggest.",workH:"Work for a real client",workP:"The café uses this site every day. Open it and try it yourself.",live:"Live",p1date:"December 2026",p1h:"Menu app for STORIES café",taskK:"Task",taskV:"Build a menu that guests from any country understand easily, and that gets orders to waiters fast.",resK:"Solution",resV:"Guests scan the QR on the table, read the menu in their language and send the order. Waiters get it instantly in Telegram.",p1btn:"Open the site ↗",whyH:"Why it's easy to work with me",howH:"How we'll work",skH:"Tech",skP:"I use modern tools, so the site is fast, reliable and easy to improve later.",faqH:"Questions",faqP:"Didn't find your answer? Message me and I'll reply myself.",faqBtn:"Ask a question",oH:"Got an idea?<br>Message me.",oP:"Fill in a couple of fields, copy the request and send it to me on Telegram. I'll tell you how to build it and how long it takes.",fType:"What do you need?",fAbout:"Tell me about your business and idea",fWhen:"When do you need it?",fPrev:"Your request",fCopy:"Copy request",fOpen:"Open Telegram ↗"},ru:{}};
+const PRICE=[120,250,120,160];
+const SVC={
+ ru:[["Сайт-визитка","Одна страница, которая рассказывает о тебе и приводит клиентов.",["Услуги и цены","Фото работ","Кнопка «Написать»"]],["Меню и каталог","Блюда или товары с фото и ценами, удобно с телефона.",["QR-код на стол","Несколько языков","Корзина"]],["Telegram-бот","Заказы и заявки приходят прямо в чат.",["Приём заказов","Уведомления","Кнопки статуса"]],["Лендинг","Страница под акцию, событие или новый продукт.",["Яркий первый экран","Форма заявки","Работает на телефоне"]]],
+ en:[["Business card site","One page that tells your story and brings in customers.",["Services and prices","Photos of work","“Message me” button"]],["Menu & catalogue","Dishes or products with photos and prices, easy on a phone.",["QR code for tables","Several languages","Cart"]],["Telegram bot","Orders and requests land straight in a chat.",["Order intake","Notifications","Status buttons"]],["Landing page","A page for an offer, event or new product.",["Bold first screen","Request form","Works on phones"]]]
+};
+const FEAT={ru:["Меню на 11 языках","QR-код на каждом столе","Заказ сразу в Telegram","Вызов официанта и счёт","Доставка с картой","Фото блюд"],en:["Menu in 11 languages","A QR code on every table","Orders straight to Telegram","Call waiter and bill","Delivery with a map","Dish photos"]};
+const WHY={ru:[["С телефона","Большинство клиентов заходит с телефона, поэтому каждый экран я проверяю именно там."],["Всё под ключ","Дизайн, код и запуск в интернете. Тебе не нужно искать ещё кого-то."],["Видно процесс","Показываю результат по ходу работы, чтобы ты мог поправить что-то сразу."],["Быстро","Меню-приложение на 11 языков с ботом было готово за 9 дней."]],en:[["Phone first","Most customers visit from a phone, so I check every screen there."],["Done for you","Design, code and launch. You don't need to find anyone else."],["You see progress","I show results as I go, so you can change things early."],["Fast","The 11-language menu app with a bot was ready in 9 days."]]};
+const STEPS={ru:[["Пишешь идею","Рассказываешь, что за бизнес и что нужно сделать."],["Предлагаю план","Говорю, какие будут экраны, сроки и что от тебя нужно."],["Делаю и показываю","Собираю сайт и показываю, как он выглядит на телефоне."],["Запускаю","Выкладываю в интернет и помогаю, если что-то нужно поменять."]],en:[["You send the idea","Tell me about your business and what you need."],["I suggest a plan","Screens, timeline and what I need from you."],["I build and show","I build the site and show how it looks on a phone."],["I launch","I put it online and help if anything needs changing."]]};
+const FAQ={ru:[["Сколько времени займёт сайт?","Зависит от задачи. Простая страница делается быстрее, сложное меню с ботом дольше. Для примера: меню-приложение для STORIES на 11 языках было готово за 9 дней."],["Что нужно от меня?","Название и описание бизнеса, фото, цены и контакты. Если чего-то нет, подскажу, как это быстро собрать."],["Будет ли сайт работать на телефоне?","Да. Я делаю сайты в первую очередь для телефона и проверяю каждый экран."],["Можно будет что-то поменять потом?","Да, напиши мне, и я обновлю цены, фото или тексты."],["Сколько стоит?","Визитка от $120, Telegram-бот от $120, лендинг от $160, меню или каталог от $250. Точную цену называю до начала работы, когда узнаю задачу."]],en:[["How long does a site take?","It depends. A simple page is quicker, a complex menu with a bot takes longer. For example, the 11-language STORIES menu app was ready in 9 days."],["What do you need from me?","Your business name and description, photos, prices and contacts. If something's missing, I'll help you put it together."],["Will it work on phones?","Yes. I build for phones first and check every screen."],["Can things be changed later?","Yes, message me and I'll update prices, photos or text."],["How much does it cost?","Business card site from $120, Telegram bot from $120, landing page from $160, menu or catalogue from $250. I give the exact price before I start, once I know the task."]]};
+const TYPES={ru:["Сайт-визитка","Меню / каталог","Telegram-бот","Лендинг","Другое"],en:["Business card site","Menu / catalogue","Telegram bot","Landing page","Something else"]};
+const WHEN={ru:["Не срочно","В течение месяца","Как можно скорее"],en:["No rush","Within a month","As soon as possible"]};
+const TICK={ru:["Сайты","Telegram-боты","Меню для кафе","Лендинги","Каталоги","Сайты-визитки"],en:["Websites","Telegram bots","Café menus","Landing pages","Catalogues","Business card sites"]};
+const IDEAS={
+ ru:[["меню для кафе с заказом в Telegram",["Экран выбора языка","Блюда с фото и ценами","Заказ летит официанту"]],["сайт для барбершопа",["Услуги и цены","Фото работ","Кнопка записи"]],["бот для записи на тренировку",["Расписание","Запись в один клик","Напоминание за час"]]],
+ en:[["a café menu that sends orders to Telegram",["Language picker","Dishes with photos and prices","Order goes to the waiter"]],["a site for a barbershop",["Services and prices","Photos of work","Booking button"]],["a bot to book a workout",["Schedule","One-tap booking","Reminder an hour before"]]]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+document.querySelectorAll("[data-t]").forEach(e=>{T.ru[e.dataset.t]=e.innerHTML});
+let draft={type:[],about:"",when:0};
+try{const d=JSON.parse(localStorage.getItem("draft")||"{}");if(Array.isArray(d.type))draft.type=d.type.filter(n=>Number.isInteger(n)&&n>=0&&n<5);if(typeof d.about==="string")draft.about=d.about;if([0,1,2].includes(d.when))draft.when=d.when}catch(e){}
+const save=()=>{try{localStorage.setItem("draft",JSON.stringify(draft))}catch(e){}};
+const typed=$("typed"),out=$("out");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang="ru",run=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const play=async id=>{
+ let i=0;
+ while(id===run){
+  const [text,items]=IDEAS[lang][i%IDEAS[lang].length];
+  out.innerHTML=items.map(x=>`<li><b>✓</b>${esc(x)}</li>`).join("");
+  const lis=[...out.children];
+  if(still){typed.textContent=text;lis.forEach(l=>l.classList.add("on"));return}
+  typed.textContent="";
+  for(const ch of text){if(id!==run)return;typed.textContent+=ch;await sleep(45)}
+  for(const l of lis){await sleep(500);if(id!==run)return;l.classList.add("on")}
+  await sleep(2600);i++;
+ }
+};
+const msg=()=>{
+ const ru=lang==="ru";
+ const t=draft.type.map(i=>TYPES[lang][i]).join(", ")||"—";
+ return (ru?"Привет! Хочу заказать сайт.\n":"Hi! I'd like to order a website.\n")+(ru?"Что нужно: ":"What I need: ")+t+"\n"+(ru?"Про бизнес: ":"About: ")+(draft.about.trim()||"—")+"\n"+(ru?"Сроки: ":"Timeline: ")+WHEN[lang][draft.when];
+};
+const drawForm=()=>{
+ $("types").innerHTML=TYPES[lang].map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${draft.type.includes(i)}">${esc(x)}</button>`).join("");
+ $("when").innerHTML=WHEN[lang].map((x,i)=>`<option value="${i}"${i===draft.when?" selected":""}>${esc(x)}</option>`).join("");
+ $("about").value=draft.about;
+ $("about").placeholder=lang==="ru"?"Например: у меня кофейня, хочу меню с QR-кодом на столы":"For example: I run a coffee shop and want a QR menu for the tables";
+ $("preview").textContent=msg();
+};
+$("types").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;draft.type=draft.type.includes(i)?draft.type.filter(x=>x!==i):[...draft.type,i];save();drawForm()});
+$("about").addEventListener("input",e=>{draft.about=e.target.value;save();$("preview").textContent=msg()});
+$("when").addEventListener("change",e=>{draft.when=+e.target.value;save();$("preview").textContent=msg()});
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const ru=lang==="ru";
+ try{await navigator.clipboard.writeText(msg());$("done").textContent=ru?"Скопировано. Открой Telegram и вставь сообщение для @donki_dev.":"Copied. Open Telegram and paste the message to @donki_dev."}
+ catch(err){$("done").textContent=ru?"Не получилось скопировать. Выдели текст заявки и скопируй вручную.":"Couldn't copy. Select the request text and copy it by hand."}
+});
+const set=l=>{
+ lang=l;document.documentElement.lang=l;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=T[l][e.dataset.t];if(v)e.innerHTML=v});
+ $("lang-ru").setAttribute("aria-pressed",l==="ru");
+ $("lang-en").setAttribute("aria-pressed",l==="en");
+ document.title=l==="ru"?"donki — портфолио":"donki — portfolio";
+ $("svcGrid").innerHTML=SVC[l].map(([h,p,li],i)=>`<div class="svc${i===1?" hot":""}">${i===1?`<span class="badge">${l==="ru"?"Есть живой пример":"Live example"}</span>`:""}<span class="num">0${i+1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="price"><small>${l==="ru"?"от":"from"}</small><b>$${PRICE[i]}</b></div><ul>${li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+ $("feat").innerHTML=FEAT[l].map(x=>`<li>${esc(x)}</li>`).join("");
+ $("why").innerHTML=WHY[l].map(([h,p],n)=>`<div class="w"><b>0${n+1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+ $("steps").innerHTML=STEPS[l].map(([h,p],i)=>`<div class="step"><span class="num">${i+1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+ $("faqList").innerHTML=FAQ[l].map(([q,a],i)=>`<details${i===0?" open":""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+ const row=TICK[l].map(x=>`<span>${esc(x)}</span>`).join("");
+ $("track").innerHTML=row+row;
+ $("done").textContent="";
+ drawForm();
+ try{localStorage.setItem("lang",l)}catch(e){}
+ play(++run);
+};
+$("lang-ru").onclick=()=>set("ru");
+$("lang-en").onclick=()=>set("en");
+let saved="ru";try{saved=localStorage.getItem("lang")||"ru"}catch(e){}
+set(saved==="en"?"en":"ru");
+const nav=$("nav"),hero=$("top");
+const onScroll=()=>nav.classList.toggle("solid",scrollY>hero.offsetHeight-70);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
