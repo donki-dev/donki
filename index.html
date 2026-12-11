@@ -535,11 +535,11 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 </script>
 <script>
 {
-const GH="https://github.com/donki-dev/donki/tree/main/oss/";
+const GH="https://github.com/donki-dev/";
 const lang=()=>{try{return localStorage.getItem("lang")==="en"?"en":"ru"}catch(e){return "ru"}};
 const L=(ru,en)=>lang()==="en"?en:ru;
 const PROJ={
- eye:{dir:"eye",feat:{ru:["Следит за курсором","Моргает и засыпает","Эмоции: злость, страх, боль","Гипноз, если крутить мышь","Смена цвета радужки","Окно без ASCII на Mac"],en:["Follows the cursor","Blinks and falls asleep","Emotions: anger, fear, pain","Hypnosis when you circle the mouse","Change the iris colour","Window mode on Mac"]},
+ eye:{dir:"eye",repo:"living-eye",feat:{ru:["Следит за курсором","Моргает и засыпает","Эмоции: злость, страх, боль","Гипноз, если крутить мышь","Смена цвета радужки","Окно без ASCII на Mac"],en:["Follows the cursor","Blinks and falls asleep","Emotions: anger, fear, pain","Hypnosis when you circle the mouse","Change the iris colour","Window mode on Mac"]},
   v:[
   {id:"c",t:"macOS · C",s:"eye.m · самый красивый",se:"eye.m · the prettiest",f:"eye.m",
    ru:[["Скачай файл","и открой Терминал в той же папке."],["Собери программу:",null,"clang -O3 -ffast-math -fobjc-arc -o eye eye.m -framework Cocoa -framework QuartzCore -framework ApplicationServices"],["Запусти:",null,"./eye"],["Хочешь без ASCII, в отдельном окне:",null,"./eye --window"]],
@@ -550,7 +550,7 @@ const PROJ={
   {id:"ios",t:"iPhone · Scriptable",s:"eye-scriptable.js · виджет",se:"eye-scriptable.js · widget",f:"eye-scriptable.js",
    ru:[["Установи Scriptable","из App Store."],["Создай новый скрипт","и вставь туда весь код (кнопка «Скопировать код»)."],["Нажми ▶","— глаз откроется на весь экран."],["Для виджета:","добавь виджет Scriptable на экран и выбери этот скрипт."]],
    en:[["Install Scriptable","from the App Store."],["Create a new script","and paste all the code (Copy code button)."],["Tap ▶","to open the eye full screen."],["For a widget:","add a Scriptable widget and pick this script."]]}]},
- aq:{dir:"aquarium",feat:{ru:["Рыбы плывут к корму","Качаются водоросли","Лучи света и блики","Медуза светится ночью","Пузыри и сердечки","Без библиотек, один файл"],en:["Fish swim to the food","Swaying seaweed","Light rays and caustics","Jellyfish glows at night","Bubbles and hearts","No libraries, one file"]},
+ aq:{dir:"aquarium",repo:"terminal-aquarium",feat:{ru:["Рыбы плывут к корму","Качаются водоросли","Лучи света и блики","Медуза светится ночью","Пузыри и сердечки","Без библиотек, один файл"],en:["Fish swim to the food","Swaying seaweed","Light rays and caustics","Jellyfish glows at night","Bubbles and hearts","No libraries, one file"]},
   v:[
   {id:"mac",t:"macOS / Linux",s:"aquarium.py · Python 3",se:"aquarium.py · Python 3",f:"aquarium.py",
    ru:[["Скачай файл","и открой Терминал в той же папке."],["Запусти:",null,"python3 aquarium.py"],["Клавиши:","пробел — покормить, f — рыба, b — пузыри, n — ночь, q — выход."],["Старый терминал без цветов?",null,"python3 aquarium.py --256"]],
@@ -565,7 +565,7 @@ function draw(key){
   const P=PROJ[key],box=document.querySelector(`.ocode[data-proj="${key}"]`),v=P.v.find(x=>x.id===cur[key]),path=`oss/${P.dir}/${v.f}`;
   box.querySelector(".otabs").innerHTML=P.v.map(x=>`<button class="otab" role="tab" data-v="${x.id}" aria-selected="${x.id===v.id}">${x.t}<small>${L(x.s,x.se)}</small></button>`).join("");
   box.querySelector(".opanel").innerHTML=`<div class="osteps"><ol>${v[lang()].map(([b,t,c])=>`<li><b>${esc(b)}</b> ${t?esc(t):""}${c?`<div class="cmd"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${L("Копировать","Copy")}</button></div>`:""}</li>`).join("")}</ol>
-  <div class="oacts"><a class="btn dark small" href="${path}" download>${L("Скачать","Download")} ${v.f}</a><a class="btn small" href="${GH+P.dir}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+  <div class="oacts"><a class="btn dark small" href="${path}" download>${L("Скачать","Download")} ${v.f}</a><a class="btn small" href="${GH+P.repo}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
   <div class="oview"><div class="obar"><span>${v.f}</span><button class="cbtn" type="button" data-all="${path}">${L("Скопировать код","Copy code")}</button></div><pre>${code[path]!=null?esc(code[path]):L("Загружаю код…","Loading code…")}</pre></div>`;
   if(code[path]==null)fetch(path).then(r=>r.ok?r.text():Promise.reject()).then(t=>{code[path]=t;const pre=box.querySelector(".oview pre");if(cur[key]===v.id&&pre)pre.textContent=t}).catch(()=>{const pre=box.querySelector(".oview pre");if(pre)pre.textContent=L("Не получилось загрузить код. Скачай файл кнопкой слева.","Couldn't load the code. Use the download button.")});
   document.querySelector(`[data-feat="${key}"]`).innerHTML=P.feat[lang()].map(x=>`<li>${esc(x)}</li>`).join("");
