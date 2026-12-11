@@ -101,6 +101,18 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .shots img{position:absolute;bottom:-30px;width:min(44%,230px);border-radius:26px;border:7px solid var(--k);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
 .shots img:first-child{left:10%;transform:rotate(-6deg)}
 .shots img:last-child{right:10%;bottom:-60px;transform:rotate(5deg)}
+.proj+.proj{margin-top:36px}
+.proj.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.proj.rev .shots{order:2}
+.shots.site{background:#1f3a2e;display:flex;align-items:center;justify-content:center;padding:clamp(22px,4vw,48px)}
+.frame{width:100%;border-radius:14px;overflow:hidden;background:#f3ede3;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);border:2px solid var(--k)}
+.fbar{display:flex;gap:6px;padding:9px 12px;background:var(--k)}
+.fbar i{width:9px;height:9px;border-radius:50%;background:#555}
+.fbar i:first-child{background:var(--red)}
+.fview{position:relative;aspect-ratio:4/3.3;overflow:hidden}
+.fview iframe{position:absolute;top:0;left:0;width:250%;height:250%;border:0;transform:scale(.4);transform-origin:0 0;pointer-events:none}
+.demo{display:inline-flex;align-items:center;gap:6px;color:#b07018}
+.demo::before{content:"";width:8px;height:8px;border-radius:2px;background:#c08a3e}
 .pbody{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:14px}
 .pmeta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;font-weight:700}
 .live{display:inline-flex;align-items:center;gap:6px;color:#0a8a43}
@@ -180,7 +192,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;color:#a3a3ad;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){.typed::after{animation:none}.btn:hover,.svc:hover{transform:none}}
 @media(max-width:1000px){.peek{width:130px;top:-110px}.services,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.w:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:860px){.peek{display:none}.steps::before{display:none}.hgrid,.proj,.skrow,.faqrow,.order .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.brief{transform:none}.shots{min-height:340px}}
+@media(max-width:860px){.peek{display:none}.steps::before{display:none}.hgrid,.proj,.proj.rev,.skrow,.faqrow,.order .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.brief{transform:none}.shots{min-height:340px}.proj.rev .shots{order:0}.shots.site{min-height:0}}
 @media(max-width:600px){.services,.steps,.why,.feat{grid-template-columns:minmax(0,1fr)}.w+.w{padding-left:0;border-left:0;border-top:1px solid var(--line)}.facts div+div{padding-left:12px}.facts b{font-size:28px}.brief,.form{box-shadow:6px 6px 0 var(--red)}.proj{box-shadow:6px 6px 0 var(--ink)}}
 </style>
 </head>
@@ -208,7 +220,7 @@ footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;
         <p class="sub" data-t="sub">Делаю всё сам: дизайн, код и запуск. Ты получаешь готовый сайт, который удобно открывать с телефона.</p>
         <div class="cta">
           <a class="btn red" href="#order" data-t="ctaOrder">Обсудить проект</a>
-          <a class="btn" href="#work" data-t="ctaWork">Смотреть работу</a>
+          <a class="btn" href="#work" data-t="ctaWork">Смотреть работы</a>
         </div>
       </div>
       <div class="stage">
@@ -245,8 +257,8 @@ footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;
 <section class="band alt" id="work">
   <div class="wrap">
     <div class="head">
-      <h2 data-t="workH">Работа для настоящего клиента</h2>
-      <p data-t="workP">Кафе пользуется этим сайтом каждый день. Открой и попробуй сам.</p>
+      <h2 data-t="workH">Работы</h2>
+      <p data-t="workP">Первый сайт работает у настоящего клиента. Второй — демо, которое можно потрогать. Открой и попробуй сам.</p>
     </div>
     <article class="proj">
       <div class="shots">
@@ -260,6 +272,19 @@ footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;
         <p class="task"><b data-t="resK">Решение</b><span data-t="resV">Гость сканирует QR на столе, читает меню на своём языке и отправляет заказ. Официанты сразу получают его в Telegram.</span></p>
         <ul class="feat" id="feat"></ul>
         <a class="btn dark" href="https://storiescafe.uz/ru" target="_blank" rel="noopener" data-t="p1btn">Открыть сайт ↗</a>
+      </div>
+    </article>
+    <article class="proj rev">
+      <div class="shots site">
+        <div class="frame"><div class="fbar"><i></i><i></i><i></i></div><div class="fview"><iframe src="demo/barber/" title="Демо-сайт барбершопа «Клин»" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
+      </div>
+      <div class="pbody">
+        <div class="pmeta"><span class="demo" data-t="demo">Демо-проект</span><span data-t="p2date">декабрь 2026</span></div>
+        <h3 data-t="p2h">Сайт барбершопа с онлайн-записью</h3>
+        <p class="task"><b data-t="taskK2">Задача</b><span data-t="taskV2">Показать, как салон может принимать записи без звонков и переписки.</span></p>
+        <p class="task"><b data-t="resK2">Решение</b><span data-t="resV2">Клиент выбирает услугу, мастера, день и свободное время, оставляет телефон. Занятые окна видно сразу.</span></p>
+        <ul class="feat" id="feat2"></ul>
+        <a class="btn dark" href="demo/barber/" target="_blank" rel="noopener" data-t="p2btn">Попробовать запись ↗</a>
       </div>
     </article>
   </div>
@@ -341,12 +366,13 @@ footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;
 
 <script>
 {
-const T={en:{navSvc:"Prices",navWork:"Work",navFaq:"FAQ",navOrder:"Order",lead:"Websites and Telegram bots that bring in customers and take orders.",sub:"I do it all myself: design, code and launch. You get a finished site that's easy to use on a phone.",ctaOrder:"Discuss a project",ctaWork:"See my work",brief:"new order",ask:"› client's idea",s1:"days to build a café menu app",s2:"languages the client's site works in",s3:"the site takes orders non-stop",svcH:"Services and prices",pnote:"Starting prices. I give you the exact cost before I start, once I know the task.",svcP:"Pick what your business needs. Not sure? Send me the idea and I'll suggest.",workH:"Work for a real client",workP:"The café uses this site every day. Open it and try it yourself.",live:"Live",p1date:"December 2026",p1h:"Menu app for STORIES café",taskK:"Task",taskV:"Build a menu that guests from any country understand easily, and that gets orders to waiters fast.",resK:"Solution",resV:"Guests scan the QR on the table, read the menu in their language and send the order. Waiters get it instantly in Telegram.",p1btn:"Open the site ↗",whyH:"Why it's easy to work with me",howH:"How we'll work",skH:"Tech",skP:"I use modern tools, so the site is fast, reliable and easy to improve later.",faqH:"Questions",faqP:"Didn't find your answer? Message me and I'll reply myself.",faqBtn:"Ask a question",oH:"Got an idea?<br>Message me.",oP:"Fill in a couple of fields, copy the request and send it to me on Telegram. I'll tell you how to build it and how long it takes.",fType:"What do you need?",fAbout:"Tell me about your business and idea",fWhen:"When do you need it?",fPrev:"Your request",fCopy:"Copy request",fOpen:"Open Telegram ↗"},ru:{}};
+const T={en:{navSvc:"Prices",navWork:"Work",navFaq:"FAQ",navOrder:"Order",lead:"Websites and Telegram bots that bring in customers and take orders.",sub:"I do it all myself: design, code and launch. You get a finished site that's easy to use on a phone.",ctaOrder:"Discuss a project",ctaWork:"See my work",brief:"new order",ask:"› client's idea",s1:"days to build a café menu app",s2:"languages the client's site works in",s3:"the site takes orders non-stop",svcH:"Services and prices",pnote:"Starting prices. I give you the exact cost before I start, once I know the task.",svcP:"Pick what your business needs. Not sure? Send me the idea and I'll suggest.",workH:"Work",workP:"The first site is live for a real client. The second is a demo you can play with. Open them and try.",demo:"Demo project",p2date:"December 2026",p2h:"Barbershop site with online booking",taskK2:"Task",taskV2:"Show how a salon can take bookings without calls or chats.",resK2:"Solution",resV2:"The client picks a service, a barber, a day and a free time slot, then leaves a phone number. Busy slots are visible right away.",p2btn:"Try the booking ↗",live:"Live",p1date:"December 2026",p1h:"Menu app for STORIES café",taskK:"Task",taskV:"Build a menu that guests from any country understand easily, and that gets orders to waiters fast.",resK:"Solution",resV:"Guests scan the QR on the table, read the menu in their language and send the order. Waiters get it instantly in Telegram.",p1btn:"Open the site ↗",whyH:"Why it's easy to work with me",howH:"How we'll work",skH:"Tech",skP:"I use modern tools, so the site is fast, reliable and easy to improve later.",faqH:"Questions",faqP:"Didn't find your answer? Message me and I'll reply myself.",faqBtn:"Ask a question",oH:"Got an idea?<br>Message me.",oP:"Fill in a couple of fields, copy the request and send it to me on Telegram. I'll tell you how to build it and how long it takes.",fType:"What do you need?",fAbout:"Tell me about your business and idea",fWhen:"When do you need it?",fPrev:"Your request",fCopy:"Copy request",fOpen:"Open Telegram ↗"},ru:{}};
 const PRICE=[120,250,120,160];
 const SVC={
  ru:[["Сайт-визитка","Одна страница, которая рассказывает о тебе и приводит клиентов.",["Услуги и цены","Фото работ","Кнопка «Написать»"]],["Меню и каталог","Блюда или товары с фото и ценами, удобно с телефона.",["QR-код на стол","Несколько языков","Корзина"]],["Telegram-бот","Заказы и заявки приходят прямо в чат.",["Приём заказов","Уведомления","Кнопки статуса"]],["Лендинг","Страница под акцию, событие или новый продукт.",["Яркий первый экран","Форма заявки","Работает на телефоне"]]],
  en:[["Business card site","One page that tells your story and brings in customers.",["Services and prices","Photos of work","“Message me” button"]],["Menu & catalogue","Dishes or products with photos and prices, easy on a phone.",["QR code for tables","Several languages","Cart"]],["Telegram bot","Orders and requests land straight in a chat.",["Order intake","Notifications","Status buttons"]],["Landing page","A page for an offer, event or new product.",["Bold first screen","Request form","Works on phones"]]]
 };
+const FEAT2={ru:["Запись в 4 шага","Только свободное время","Выбор мастера","Удобно с телефона","Прайс и контакты","Свой стиль бренда"],en:["Booking in 4 steps","Only free slots shown","Pick your barber","Built for phones","Prices and contacts","Its own brand style"]};
 const FEAT={ru:["Меню на 11 языках","QR-код на каждом столе","Заказ сразу в Telegram","Вызов официанта и счёт","Доставка с картой","Фото блюд"],en:["Menu in 11 languages","A QR code on every table","Orders straight to Telegram","Call waiter and bill","Delivery with a map","Dish photos"]};
 const WHY={ru:[["С телефона","Большинство клиентов заходит с телефона, поэтому каждый экран я проверяю именно там."],["Всё под ключ","Дизайн, код и запуск в интернете. Тебе не нужно искать ещё кого-то."],["Видно процесс","Показываю результат по ходу работы, чтобы ты мог поправить что-то сразу."],["Быстро","Меню-приложение на 11 языков с ботом было готово за 9 дней."]],en:[["Phone first","Most customers visit from a phone, so I check every screen there."],["Done for you","Design, code and launch. You don't need to find anyone else."],["You see progress","I show results as I go, so you can change things early."],["Fast","The 11-language menu app with a bot was ready in 9 days."]]};
 const STEPS={ru:[["Пишешь идею","Рассказываешь, что за бизнес и что нужно сделать."],["Предлагаю план","Говорю, какие будут экраны, сроки и что от тебя нужно."],["Делаю и показываю","Собираю сайт и показываю, как он выглядит на телефоне."],["Запускаю","Выкладываю в интернет и помогаю, если что-то нужно поменять."]],en:[["You send the idea","Tell me about your business and what you need."],["I suggest a plan","Screens, timeline and what I need from you."],["I build and show","I build the site and show how it looks on a phone."],["I launch","I put it online and help if anything needs changing."]]};
@@ -410,6 +436,7 @@ const set=l=>{
  document.title=l==="ru"?"donki — портфолио":"donki — portfolio";
  $("svcGrid").innerHTML=SVC[l].map(([h,p,li],i)=>`<div class="svc${i===1?" hot":""}">${i===1?`<span class="badge">${l==="ru"?"Есть живой пример":"Live example"}</span>`:""}<span class="num">0${i+1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="price"><small>${l==="ru"?"от":"from"}</small><b>$${PRICE[i]}</b></div><ul>${li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
  $("feat").innerHTML=FEAT[l].map(x=>`<li>${esc(x)}</li>`).join("");
+ $("feat2").innerHTML=FEAT2[l].map(x=>`<li>${esc(x)}</li>`).join("");
  $("why").innerHTML=WHY[l].map(([h,p],n)=>`<div class="w"><b>0${n+1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
  $("steps").innerHTML=STEPS[l].map(([h,p],i)=>`<div class="step"><span class="num">${i+1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
  $("faqList").innerHTML=FAQ[l].map(([q,a],i)=>`<details${i===0?" open":""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клин — барбершоп (демо)</title>
+<meta name="description" content="Демо-сайт барбершопа с онлайн-записью. Сделано donki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3ede3;--paper:#fbf8f2;--ink:#1d2a22;--green:#1f3a2e;--brass:#c08a3e;--mute:#6b6a60;--line:#d9d0c0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.serif{font-family:Fraunces,Georgia,serif}
+.demo{background:var(--ink);color:#e9e2d4;font-size:13px;text-align:center;padding:8px 12px}
+.demo a{color:var(--brass);font-weight:800;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font:700 26px Fraunces,serif;text-decoration:none;letter-spacing:-.5px}
+.logo span{color:var(--brass)}
+nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;opacity:.75}
+nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--green);color:#fff;font:800 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:#163026;transform:translateY(-2px)}
+.btn.brass{background:var(--brass);color:var(--ink)}
+.btn.brass:hover{background:#d39a49}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+.hero{padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.kick{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+h1{font:500 clamp(46px,7.4vw,96px)/.98 Fraunces,serif;letter-spacing:-.03em;margin:14px 0 20px}
+h1 em{font-style:italic;color:var(--green)}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:460px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.meta{display:flex;gap:30px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.meta b{display:block;font:700 30px Fraunces,serif}
+.meta span{font-size:13px;color:var(--mute)}
+.pole{position:relative;aspect-ratio:4/5;border-radius:220px 220px 24px 24px;background:var(--green);overflow:hidden;box-shadow:0 40px 60px -30px rgba(31,58,46,.6)}
+.pole::before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(135deg,transparent 0 34px,rgba(192,138,62,.16) 34px 68px)}
+.pole svg{position:absolute;inset:0;margin:auto;width:58%;height:auto}
+.badge{position:absolute;left:-18px;bottom:34px;background:var(--paper);border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);font-size:14px}
+.badge b{display:block;font:700 20px Fraunces,serif}
+.heroart{position:relative}
+
+section{padding:clamp(56px,8vw,100px) 0;scroll-margin-top:68px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+h2{font:500 clamp(34px,4.6vw,56px)/1.02 Fraunces,serif;letter-spacing:-.02em}
+.head p{color:var(--mute);max-width:380px}
+
+.price{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.price li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.price h3{font:500 24px Fraunces,serif}
+.price small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.price .t{color:var(--mute);font-size:14px;white-space:nowrap}
+.price .p{font:700 22px Fraunces,serif;white-space:nowrap}
+
+.dark{background:var(--green);color:#efe8da}
+.dark .head p{color:#b9c2b8}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.m{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:26px}
+.ava{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--brass);color:var(--green);font:700 30px Fraunces,serif;margin-bottom:18px}
+.m h3{font:500 26px Fraunces,serif}
+.m p{color:#b9c2b8;font-size:15px;margin-top:6px}
+.m .tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.steps{display:flex;gap:6px;margin-bottom:24px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--brass)}
+.q{font:500 26px Fraunces,serif;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:600 16px Manrope,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--green);background:#e8efe9;box-shadow:inset 0 0 0 1px var(--green)}
+.opt small{color:var(--mute);font-weight:600}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.day{padding:10px 0;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:600 13px Manrope,sans-serif;color:var(--mute);cursor:pointer;text-align:center}
+.day b{display:block;font:700 20px Fraunces,serif;color:var(--ink)}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.day[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#cfd8cf}
+.day[aria-pressed=true] b{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{padding:12px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 15px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.slot:disabled{text-decoration:line-through;color:#b7b0a2;background:transparent;cursor:not-allowed}
+.slot[aria-pressed=true]{background:var(--brass);border-color:var(--brass)}
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}
+input{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:600 16px Manrope,sans-serif;color:var(--ink)}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.sum{display:grid;gap:8px;padding:18px;border-radius:16px;background:var(--bg);margin-top:18px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum span{color:var(--mute)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.ok{text-align:center;padding:20px 0}
+.ok .ic{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:34px}
+.ok p{color:var(--mute);max-width:360px;margin:10px auto 22px}
+.side h2{margin-bottom:18px}
+.side p{color:var(--mute)}
+.side ul{list-style:none;padding:0;margin-top:24px;display:grid;gap:14px}
+.side li{display:flex;gap:12px;font-weight:600}
+.side li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px}
+
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.info div{border-top:1px solid var(--ink);padding-top:18px}
+.info b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+.info p{font:500 22px/1.3 Fraunces,serif}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:800}
+
+@media(max-width:860px){nav{display:none}.hero .wrap,.book{grid-template-columns:minmax(0,1fr)}.heroart{max-width:380px;margin:0 auto;width:100%}.badge{left:10px}.team,.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.price li{grid-template-columns:minmax(0,1fr) auto}.price .t{display:none}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.days{gap:5px}.day b{font-size:17px}header .btn{padding:0 16px;min-height:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Это демо-проект, а не настоящий барбершоп. Сделал <a href="../../">donki ↗</a></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Клин<span>.</span></a>
+    <nav><a href="#price">Услуги</a><a href="#team">Мастера</a><a href="#book">Запись</a><a href="#contacts">Контакты</a></nav>
+    <a class="btn" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick">Барбершоп · с 10:00 до 22:00</span>
+      <h1>Стрижка <em>без</em> ожидания</h1>
+      <p>Выбери мастера и свободное время за минуту. Приходишь к назначенному часу, тебя уже ждут.</p>
+      <div class="acts"><a class="btn brass" href="#book">Записаться онлайн</a><a class="btn line" href="#price">Цены</a></div>
+      <div class="meta"><div><b>45</b><span>минут на стрижку</span></div><div><b>3</b><span>мастера</span></div><div><b>7</b><span>дней в неделю</span></div></div>
+    </div>
+    <div class="heroart">
+      <div class="pole" aria-hidden="true">
+        <svg viewBox="0 0 120 160" fill="none" stroke="#f3ede3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="34" cy="128" r="16"/><circle cx="86" cy="128" r="16"/>
+          <path d="M45 116 88 18M75 116 32 18"/>
+          <circle cx="60" cy="84" r="3.5" fill="#c08a3e" stroke="none"/>
+        </svg>
+      </div>
+      <div class="badge"><b>Сегодня</b>есть свободные окна</div>
+    </div>
+  </div>
+</section>
+
+<section id="price" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Услуги</h2><p>Цены одинаковые у всех мастеров. Время указано примерно.</p></div>
+    <ul class="price" id="priceList"></ul>
+  </div>
+</section>
+
+<section class="dark" id="team">
+  <div class="wrap">
+    <div class="head"><h2>Мастера</h2><p>У каждого свой стиль. Выбери мастера при записи или доверься любому.</p></div>
+    <div class="team" id="teamList"></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book">
+    <div class="side">
+      <span class="kick">Онлайн-запись</span>
+      <h2>Запишись за минуту</h2>
+      <p>Четыре шага, без звонков и переписки. Мастер получает заявку сразу.</p>
+      <ul><li>Видно только свободное время</li><li>Можно выбрать любимого мастера</li><li>Напомним за час до визита</li></ul>
+    </div>
+    <div class="card" id="wizard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Контакты</h2></div>
+    <div class="info">
+      <div><b>Адрес</b><p>ул. Примерная, 1<br>(демо-адрес)</p></div>
+      <div><b>Часы</b><p>Каждый день<br>10:00 – 22:00</p></div>
+      <div><b>Запись</b><p><a href="#book">Онлайн на сайте</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>«Клин» — демо-проект. Названия, мастера и цены выдуманы.</span><span>Дизайн и разработка: <a href="../../">donki</a></span></div></footer>
+
+<script>
+{
+const SVC=[
+  {n:"Мужская стрижка",d:"Мытьё, стрижка, укладка",t:45,p:120000},
+  {n:"Стрижка + борода",d:"Полный образ за один визит",t:75,p:180000},
+  {n:"Оформление бороды",d:"Форма, контур, уход",t:30,p:70000},
+  {n:"Детская стрижка",d:"До 12 лет",t:30,p:80000},
+  {n:"Королевское бритьё",d:"Опасной бритвой, горячее полотенце",t:40,p:100000}
+];
+const TEAM=[
+  {n:"Тимур",r:"Классика и фейды",y:"8 лет опыта"},
+  {n:"Азиз",r:"Борода и бритьё",y:"5 лет опыта"},
+  {n:"Марк",r:"Длинные стрижки",y:"6 лет опыта"}
+];
+const TIMES=["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+const DAYS=["вс","пн","вт","ср","чт","пт","сб"];
+const MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sum=p=>p.toLocaleString("ru-RU").replace(/ /g," ")+" сум";
+
+$("priceList").innerHTML=SVC.map(s=>`<li><div><h3>${s.n}</h3><small>${s.d}</small></div><span class="t">${s.t} мин</span><span class="p">${sum(s.p)}</span></li>`).join("");
+$("teamList").innerHTML=TEAM.map(m=>`<article class="m"><div class="ava">${m.n[0]}</div><h3>${m.n}</h3><p>${m.r}</p><span class="tag">${m.y}</span></article>`).join("");
+
+const today=new Date();today.setHours(0,0,0,0);
+const dates=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+// Заняты «псевдослучайно», но одинаково при каждом открытии
+const busy=(di,mi,ti)=>((dates[di].getDate()*7+mi*5+ti*3)%5)===0;
+const past=(di,ti)=>di===0&&+TIMES[ti].slice(0,2)<=new Date().getHours();
+
+const off=(di,mi,ti)=>busy(di,mi,ti)||past(di,ti);
+const hasFree=(di,mi)=>TIMES.some((_,ti)=>!off(di,mi,ti));
+const firstDay=mi=>{const i=dates.findIndex((_,di)=>hasFree(di,mi));return i<0?0:i};
+const st={step:0,svc:null,m:null,day:0,time:null,name:"",phone:""};
+const STEPS=4;
+const bar=()=>`<div class="steps">${[...Array(STEPS)].map((_,i)=>`<i class="${i<=st.step?"on":""}"></i>`).join("")}</div>`;
+const nav=(ok,label="Дальше")=>`<div class="nav2">${st.step?`<button class="btn line" data-a="back">Назад</button>`:"<span></span>"}<button class="btn" data-a="next" ${ok?"":"disabled"}>${label}</button></div>`;
+const dayLabel=d=>`${d.getDate()} ${MON[d.getMonth()]}`;
+
+function render(){
+  const w=$("wizard");let h=bar();
+  if(st.step===0){
+    h+=`<p class="q">Что делаем?</p><div class="opts">${SVC.map((s,i)=>`<button class="opt" data-svc="${i}" aria-pressed="${st.svc===i}"><span>${s.n}<br><small>${s.t} мин</small></span><span>${sum(s.p)}</span></button>`).join("")}</div>`+nav(st.svc!==null);
+  }else if(st.step===1){
+    h+=`<p class="q">К кому?</p><div class="opts"><button class="opt" data-m="-1" aria-pressed="${st.m===-1}"><span>Любой свободный мастер<br><small>Больше окон</small></span></button>${TEAM.map((m,i)=>`<button class="opt" data-m="${i}" aria-pressed="${st.m===i}"><span>${m.n}<br><small>${m.r}</small></span></button>`).join("")}</div>`+nav(st.m!==null);
+  }else if(st.step===2){
+    const mi=st.m<0?3:st.m;
+    h+=`<p class="q">Когда?</p><div class="days">${dates.map((d,i)=>`<button class="day" data-day="${i}" aria-pressed="${st.day===i}" ${hasFree(i,mi)?"":"disabled"}>${i?DAYS[d.getDay()]:"сег"}<b>${d.getDate()}</b></button>`).join("")}</div>`+
+      `<div class="slots">${TIMES.map((t,i)=>{const x=off(st.day,mi,i);return `<button class="slot" data-time="${t}" aria-pressed="${st.time===t}" ${x?"disabled":""}>${t}</button>`}).join("")}</div>`+nav(!!st.time);
+  }else if(st.step===3){
+    const s=SVC[st.svc];
+    h+=`<p class="q">Как с тобой связаться?</p><label for="nm">Имя</label><input id="nm" autocomplete="name" value="${esc(st.name)}" placeholder="Например, Алексей"><label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel" value="${esc(st.phone)}" placeholder="+998 __ ___ __ __">`+
+      `<div class="sum"><div><span>Услуга</span><b>${s.n}</b></div><div><span>Мастер</span><b>${st.m<0?"Любой":TEAM[st.m].n}</b></div><div><span>Время</span><b>${dayLabel(dates[st.day])}, ${st.time}</b></div><div><span>К оплате</span><b>${sum(s.p)}</b></div></div>`+nav(valid(),"Записаться");
+  }else{
+    h=`<div class="ok"><div class="ic">✓</div><p class="q">Готово, ${esc(st.name.trim())}!</p><p>Ждём тебя ${dayLabel(dates[st.day])} в ${st.time}. На настоящем сайте заявка сразу пришла бы мастеру в Telegram.</p><button class="btn line" data-a="again">Записаться ещё раз</button></div>`;
+  }
+  w.innerHTML=h;
+}
+const valid=()=>st.name.trim().length>1&&st.phone.replace(/\D/g,"").length>=9;
+
+$("wizard").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(d.svc!==undefined)st.svc=+d.svc;
+  else if(d.m!==undefined){st.m=+d.m;st.time=null;st.day=firstDay(st.m<0?3:st.m)}
+  else if(d.day!==undefined){st.day=+d.day;st.time=null}
+  else if(d.time)st.time=d.time;
+  else if(d.a==="next")st.step++;
+  else if(d.a==="back")st.step--;
+  else if(d.a==="again")Object.assign(st,{step:0,svc:null,m:null,day:0,time:null});
+  render();
+  if(d.a){const f=$("wizard").querySelector("button:not([disabled]),input");f&&f.focus({preventScroll:true})}
+});
+$("wizard").addEventListener("input",e=>{
+  if(e.target.id==="nm")st.name=e.target.value;
+  if(e.target.id==="ph")st.phone=e.target.value;
+  const n=$("wizard").querySelector('[data-a="next"]');if(n)n.disabled=!valid();
+});
+render();
+}
+</script>
+</body>
+</html>
