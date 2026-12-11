@@ -113,6 +113,37 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .fview iframe{position:absolute;top:0;left:0;width:250%;height:250%;border:0;transform:scale(.4);transform-origin:0 0;pointer-events:none}
 .demo{display:inline-flex;align-items:center;gap:6px;color:#b07018}
 .demo::before{content:"";width:8px;height:8px;border-radius:2px;background:#c08a3e}
+.oss{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:44px}
+.ogal{display:grid;gap:10px}
+.omain{border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:#000;box-shadow:10px 10px 0 var(--red)}
+.omain img{display:block;width:100%;height:auto;aspect-ratio:600/320;object-fit:cover}
+.othumbs{display:flex;gap:10px}
+.othumbs button{flex:1;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#000;cursor:pointer;opacity:.6;transition:opacity .15s}
+.othumbs button[aria-current=true]{opacity:1;border-color:var(--ink)}
+.othumbs img{display:block;width:100%;aspect-ratio:600/320;object-fit:cover}
+.obody{display:flex;flex-direction:column;gap:14px}
+.obody h3{font:400 clamp(28px,3.4vw,42px)/1.05 "Dela Gothic One",sans-serif}
+.omute{color:var(--mute)}
+.lic{padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--bg);font-family:"JetBrains Mono",monospace}
+.ocode{margin-top:48px;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--card)}
+.olbl{padding:18px 22px 0;font-weight:700}
+.otabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 22px 18px;border-bottom:2px solid var(--ink)}
+.otab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px;border:2px solid var(--ink);border-radius:14px;background:none;color:inherit;font:700 15px Onest,sans-serif;cursor:pointer;text-align:left}
+.otab small{font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.otab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.otab[aria-selected=true] small{color:#ffe1d9}
+.opanel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.osteps{padding:22px;display:flex;flex-direction:column;gap:14px;border-right:2px solid var(--ink)}
+.osteps ol{margin:0;padding-left:20px;display:grid;gap:12px}
+.osteps li{color:var(--mute)}
+.osteps li b{color:var(--ink)}
+.cmd{display:flex;align-items:center;gap:8px;margin-top:6px;background:var(--k);color:#e9e9ee;border-radius:10px;padding:8px 8px 8px 12px;font:500 13px/1.4 "JetBrains Mono",monospace}
+.cmd code{flex:1;overflow-x:auto;white-space:pre}
+.cmd button,.cbtn{flex:none;border:1px solid #444;background:#1c1c20;color:#fff;border-radius:8px;padding:5px 10px;font:600 12px Onest,sans-serif;cursor:pointer}
+.oacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.oview{display:flex;flex-direction:column;min-width:0;background:var(--k)}
+.obar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #26262c;color:#9a9aa4;font:500 12px "JetBrains Mono",monospace}
+.oview pre{margin:0;padding:14px;max-height:430px;overflow:auto;color:#d7d7de;font:12.5px/1.55 "JetBrains Mono",monospace;tab-size:4}
 .pbody{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:14px}
 .pmeta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;font-weight:700}
 .live{display:inline-flex;align-items:center;gap:6px;color:#0a8a43}
@@ -192,7 +223,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;color:#a3a3ad;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){.typed::after{animation:none}.btn:hover,.svc:hover{transform:none}}
 @media(max-width:1000px){.peek{width:130px;top:-110px}.services,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.w:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:860px){.peek{display:none}.steps::before{display:none}.hgrid,.proj,.proj.rev,.skrow,.faqrow,.order .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.brief{transform:none}.shots{min-height:340px}.proj.rev .shots{order:0}.shots.site{min-height:0}}
+@media(max-width:860px){.peek{display:none}.steps::before{display:none}.hgrid,.proj,.proj.rev,.oss,.opanel,.skrow,.faqrow,.order .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.brief{transform:none}.shots{min-height:340px}.osteps{border-right:0;border-bottom:2px solid var(--ink)}.proj.rev .shots{order:0}.shots.site{min-height:0}}
 @media(max-width:600px){.services,.steps,.why,.feat{grid-template-columns:minmax(0,1fr)}.w+.w{padding-left:0;border-left:0;border-top:1px solid var(--line)}.facts div+div{padding-left:12px}.facts b{font-size:28px}.brief,.form{box-shadow:6px 6px 0 var(--red)}.proj{box-shadow:6px 6px 0 var(--ink)}}
 </style>
 </head>
@@ -202,6 +233,7 @@ footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;
   <div class="links">
     <a href="#services" data-t="navSvc">Цены</a>
     <a href="#work" data-t="navWork">Работы</a>
+    <a href="#oss">Open Source</a>
     <a href="#faq" data-t="navFaq">Вопросы</a>
   </div>
   <div class="lang" role="group" aria-label="Язык">
@@ -290,6 +322,37 @@ footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;
   </div>
 </section>
 
+<section class="band" id="oss">
+  <div class="wrap">
+    <div class="head">
+      <h2>Open Source</h2>
+      <p data-t="ossP">Проекты с открытым кодом. Бери, запускай и меняй как хочешь.</p>
+    </div>
+    <article class="oss">
+      <div class="ogal">
+        <div class="omain"><img id="oMain" src="img/eye-f1.jpg" alt="Живой глаз: зелёная радужка" width="600" height="320"></div>
+        <div class="othumbs" id="oThumbs">
+          <button type="button" aria-current="true" data-src="img/eye-f1.jpg"><img src="img/eye-f1.jpg" alt="Зелёный глаз"></button>
+          <button type="button" aria-current="false" data-src="img/eye-m1.jpg"><img src="img/eye-m1.jpg" alt="Карий глаз с макияжем"></button>
+          <button type="button" aria-current="false" data-src="img/eye-d1.jpg"><img src="img/eye-d1.jpg" alt="Глаз в режиме гипноза"></button>
+        </div>
+      </div>
+      <div class="obody">
+        <div class="pmeta"><span class="lic">MIT</span><span>macOS · Windows · iPhone</span></div>
+        <h3 data-t="eyeH">Живой глаз</h3>
+        <p class="omute" data-t="eyeP">Реалистичный глаз прямо в терминале. Следит за курсором, моргает, засыпает, если мышь долго не двигается, и вздрагивает от клика.</p>
+        <ul class="feat" id="eyeFeat"></ul>
+      </div>
+    </article>
+
+    <div class="ocode">
+      <p class="olbl" data-t="pickH">Выбери, какой код использовать</p>
+      <div class="otabs" role="tablist" id="oTabs"></div>
+      <div class="opanel" id="oPanel" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
 <section class="band dark">
   <div class="wrap">
     <h2 data-t="whyH">Почему со мной удобно</h2>
@@ -366,7 +429,7 @@ footer{padding:24px max(5vw,16px);background:var(--k);border-top:1px solid #222;
 
 <script>
 {
-const T={en:{navSvc:"Prices",navWork:"Work",navFaq:"FAQ",navOrder:"Order",lead:"Websites and Telegram bots that bring in customers and take orders.",sub:"I do it all myself: design, code and launch. You get a finished site that's easy to use on a phone.",ctaOrder:"Discuss a project",ctaWork:"See my work",brief:"new order",ask:"› client's idea",s1:"days to build a café menu app",s2:"languages the client's site works in",s3:"the site takes orders non-stop",svcH:"Services and prices",pnote:"Starting prices. I give you the exact cost before I start, once I know the task.",svcP:"Pick what your business needs. Not sure? Send me the idea and I'll suggest.",workH:"Work",workP:"The first site is live for a real client. The second is a demo you can play with. Open them and try.",demo:"Demo project",p2date:"December 2026",p2h:"Clothing store «Shov»",taskK2:"Task",taskV2:"Show how a small brand can sell online without marketplaces or endless DMs.",resK2:"Solution",resV2:"Shoppers browse the catalog, pick a colour and size, fill a cart and check out with delivery in a minute.",p2btn:"Open the store ↗",live:"Live",p1date:"December 2026",p1h:"Menu app for STORIES café",taskK:"Task",taskV:"Build a menu that guests from any country understand easily, and that gets orders to waiters fast.",resK:"Solution",resV:"Guests scan the QR on the table, read the menu in their language and send the order. Waiters get it instantly in Telegram.",p1btn:"Open the site ↗",whyH:"Why it's easy to work with me",howH:"How we'll work",skH:"Tech",skP:"I use modern tools, so the site is fast, reliable and easy to improve later.",faqH:"Questions",faqP:"Didn't find your answer? Message me and I'll reply myself.",faqBtn:"Ask a question",oH:"Got an idea?<br>Message me.",oP:"Fill in a couple of fields, copy the request and send it to me on Telegram. I'll tell you how to build it and how long it takes.",fType:"What do you need?",fAbout:"Tell me about your business and idea",fWhen:"When do you need it?",fPrev:"Your request",fCopy:"Copy request",fOpen:"Open Telegram ↗"},ru:{}};
+const T={en:{navSvc:"Prices",navWork:"Work",navFaq:"FAQ",navOrder:"Order",lead:"Websites and Telegram bots that bring in customers and take orders.",sub:"I do it all myself: design, code and launch. You get a finished site that's easy to use on a phone.",ctaOrder:"Discuss a project",ctaWork:"See my work",brief:"new order",ask:"› client's idea",s1:"days to build a café menu app",s2:"languages the client's site works in",s3:"the site takes orders non-stop",svcH:"Services and prices",pnote:"Starting prices. I give you the exact cost before I start, once I know the task.",svcP:"Pick what your business needs. Not sure? Send me the idea and I'll suggest.",workH:"Work",workP:"The first site is live for a real client. The second is a demo you can play with. Open them and try.",demo:"Demo project",p2date:"December 2026",p2h:"Clothing store «Shov»",taskK2:"Task",taskV2:"Show how a small brand can sell online without marketplaces or endless DMs.",resK2:"Solution",resV2:"Shoppers browse the catalog, pick a colour and size, fill a cart and check out with delivery in a minute.",p2btn:"Open the store ↗",ossP:"Open-source projects. Take them, run them and change them however you like.",eyeH:"Living eye",eyeP:"A realistic eye right in your terminal. It follows the cursor, blinks, falls asleep when the mouse stops, and flinches when you click.",pickH:"Pick which code to use",live:"Live",p1date:"December 2026",p1h:"Menu app for STORIES café",taskK:"Task",taskV:"Build a menu that guests from any country understand easily, and that gets orders to waiters fast.",resK:"Solution",resV:"Guests scan the QR on the table, read the menu in their language and send the order. Waiters get it instantly in Telegram.",p1btn:"Open the site ↗",whyH:"Why it's easy to work with me",howH:"How we'll work",skH:"Tech",skP:"I use modern tools, so the site is fast, reliable and easy to improve later.",faqH:"Questions",faqP:"Didn't find your answer? Message me and I'll reply myself.",faqBtn:"Ask a question",oH:"Got an idea?<br>Message me.",oP:"Fill in a couple of fields, copy the request and send it to me on Telegram. I'll tell you how to build it and how long it takes.",fType:"What do you need?",fAbout:"Tell me about your business and idea",fWhen:"When do you need it?",fPrev:"Your request",fCopy:"Copy request",fOpen:"Open Telegram ↗"},ru:{}};
 const PRICE=[120,250,120,160];
 const SVC={
  ru:[["Сайт-визитка","Одна страница, которая рассказывает о тебе и приводит клиентов.",["Услуги и цены","Фото работ","Кнопка «Написать»"]],["Меню и каталог","Блюда или товары с фото и ценами, удобно с телефона.",["QR-код на стол","Несколько языков","Корзина"]],["Telegram-бот","Заказы и заявки приходят прямо в чат.",["Приём заказов","Уведомления","Кнопки статуса"]],["Лендинг","Страница под акцию, событие или новый продукт.",["Яркий первый экран","Форма заявки","Работает на телефоне"]]],
@@ -454,6 +517,45 @@ set(saved==="en"?"en":"ru");
 const nav=$("nav"),hero=$("top");
 const onScroll=()=>nav.classList.toggle("solid",scrollY>hero.offsetHeight-70);
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+</script>
+<script>
+{
+const GH="https://github.com/donki-dev/donki/tree/main/oss/eye";
+const lang=()=>{try{return localStorage.getItem("lang")==="en"?"en":"ru"}catch(e){return "ru"}};
+const EF={ru:["Следит за курсором","Моргает и засыпает","Эмоции: злость, страх, боль","Гипноз, если крутить мышь","Смена цвета радужки","Окно без ASCII на Mac"],en:["Follows the cursor","Blinks and falls asleep","Emotions: anger, fear, pain","Hypnosis when you circle the mouse","Change the iris colour","Window mode on Mac"]};
+const V=[
+ {id:"c",t:"macOS · C",s:"eye.m · самый красивый",se:"eye.m · the prettiest",f:"eye.m",
+  ru:[["Скачай файл","и открой Терминал в той же папке."],["Собери программу:",null,"clang -O3 -ffast-math -fobjc-arc -o eye eye.m -framework Cocoa -framework QuartzCore -framework ApplicationServices"],["Запусти:",null,"./eye"],["Хочешь без ASCII, в отдельном окне:",null,"./eye --window"]],
+  en:[["Download the file","and open Terminal in the same folder."],["Build it:",null,"clang -O3 -ffast-math -fobjc-arc -o eye eye.m -framework Cocoa -framework QuartzCore -framework ApplicationServices"],["Run it:",null,"./eye"],["Window mode without ASCII:",null,"./eye --window"]]},
+ {id:"py",t:"macOS / Windows · Python",s:"eye.py · без сборки",se:"eye.py · no build step",f:"eye.py",
+  ru:[["Нужен Python 3.","На Mac он обычно уже есть, на Windows — python.org."],["Mac:",null,"python3 eye.py"],["Windows (лучше в Windows Terminal):",null,"py eye.py"],["Клавиши:","q — выход, пробел — моргнуть, c — цвет."]],
+  en:[["You need Python 3.","Usually preinstalled on Mac; on Windows get it from python.org."],["Mac:",null,"python3 eye.py"],["Windows (best in Windows Terminal):",null,"py eye.py"],["Keys:","q quits, space blinks, c changes colour."]]},
+ {id:"ios",t:"iPhone · Scriptable",s:"eye-scriptable.js · виджет",se:"eye-scriptable.js · widget",f:"eye-scriptable.js",
+  ru:[["Установи Scriptable","из App Store."],["Создай новый скрипт","и вставь туда весь код (кнопка «Скопировать код»)."],["Нажми ▶","— глаз откроется на весь экран."],["Для виджета:","добавь виджет Scriptable на экран и выбери этот скрипт."]],
+  en:[["Install Scriptable","from the App Store."],["Create a new script","and paste all the code (Copy code button)."],["Tap ▶","to open the eye full screen."],["For a widget:","add a Scriptable widget and pick this script."]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const code={};let cur="c";
+const L=(ru,en)=>lang()==="en"?en:ru;
+function tabs(){$("oTabs").innerHTML=V.map(v=>`<button class="otab" role="tab" data-v="${v.id}" aria-selected="${cur===v.id}">${v.t}<small>${L(v.s,v.se)}</small></button>`).join("")}
+function panel(){
+  const v=V.find(x=>x.id===cur),steps=v[lang()];
+  $("oPanel").innerHTML=`<div class="osteps"><ol>${steps.map(([b,t,c])=>`<li><b>${esc(b)}</b> ${t?esc(t):""}${c?`<div class="cmd"><code>${esc(c)}</code><button type="button" data-copy="${esc(c)}">${L("Копировать","Copy")}</button></div>`:""}</li>`).join("")}</ol>
+  <div class="oacts"><a class="btn dark small" href="oss/eye/${v.f}" download>${L("Скачать","Download")} ${v.f}</a><a class="btn small" href="${GH}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+  <div class="oview"><div class="obar"><span>${v.f}</span><button class="cbtn" type="button" id="copyAll">${L("Скопировать код","Copy code")}</button></div><pre id="oCode">${code[cur]!=null?esc(code[cur]):L("Загружаю код…","Loading code…")}</pre></div>`;
+  if(code[cur]==null)fetch("oss/eye/"+v.f).then(r=>r.ok?r.text():Promise.reject()).then(t=>{code[v.id]=t;if(cur===v.id)$("oCode").textContent=t}).catch(()=>{if(cur===v.id)$("oCode").textContent=L("Не получилось загрузить код. Скачай файл кнопкой слева.","Couldn't load the code. Use the download button.")});
+}
+function feat(){$("eyeFeat").innerHTML=EF[lang()].map(x=>`<li>${esc(x)}</li>`).join("")}
+function all(){tabs();panel();feat()}
+function flash(b,ok){const t=b.textContent;b.textContent=ok?L("Скопировано ✓","Copied ✓"):L("Не вышло","Failed");setTimeout(()=>b.textContent=t,1400)}
+function copy(text,b){if(!navigator.clipboard)return flash(b,false);navigator.clipboard.writeText(text).then(()=>flash(b,true),()=>flash(b,false))}
+$("oTabs").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;cur=b.dataset.v;tabs();panel()});
+$("oPanel").addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c)return copy(c.dataset.copy,c);if(e.target.id==="copyAll"&&code[cur]!=null)copy(code[cur],e.target)});
+$("oThumbs").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(!b)return;$("oMain").src=b.dataset.src;$("oMain").alt=b.querySelector("img").alt;$("oThumbs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-current",x===b))});
+["lang-ru","lang-en"].forEach(id=>$(id).addEventListener("click",()=>setTimeout(all)));
+all();
 }
 </script>
 </body>
